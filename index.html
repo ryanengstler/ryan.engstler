@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan Engstler | Urban and Regional Planning</title>
+  <meta name="description" content="Ryan Engstler, Urban and Regional Planning student at Iowa State University." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- PDF.js for rendering real PDF Page 1 covers and unmodified slides -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    /* Clean white base and red-to-purple gradient utilities */
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .bg-accent-grad {
+      background: linear-gradient(90deg, #DC2626 0%, #9333EA 100%);
+    }
+
+    .text-accent-grad {
+      background: linear-gradient(90deg, #DC2626 0%, #9333EA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .border-accent-top {
+      position: relative;
+    }
+
+    .border-accent-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #DC2626 0%, #9333EA 100%);
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* Smooth Left-to-Right Photo Marquee */
+    @keyframes scrollLeftToRight {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        transform: translate3d(0%, 0, 0);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollLeftToRight 46s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle paper shadow for rendered PDF pages */
+    .pdf-shadow {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Hide scrollbar cleanly where needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 selection:bg-purple-100 selection:text-purple-900">
+
+  <!-- Hidden file input for optional local browser preview before GitHub upload -->
+  <input id="localFileInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" class="hidden" />
+
+  <!-- Thin Red-to-Purple Top Gradient Line -->
+  <div class="h-1 w-full bg-accent-grad fixed top-0 left-0 right-0 z-50"></div>
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="#top" class="font-semibold text-base tracking-tight text-neutral-900">
+        Ryan Engstler
+      </a>
+
+      <nav class="flex items-center gap-5 sm:gap-7 text-sm font-medium text-neutral-600">
+        <a href="#work" class="hover:text-neutral-900 transition">Work</a>
+        <a href="#about" class="hover:text-neutral-900 transition">About</a>
+        <a href="#urp-club" class="hover:text-neutral-900 transition hidden sm:inline">URP Club</a>
+        <a href="#contact" class="hover:text-neutral-900 transition">Contact</a>
+        <button onclick="openResumeModal()" class="px-3.5 py-1.5 rounded-full bg-accent-grad text-white text-xs font-semibold hover:opacity-90 transition">
+          Resume
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===============================================================
+         1. LEFT-TO-RIGHT PHOTO STRIP (FIRST THING VISITORS SEE)
+         =============================================================== -->
+    <section class="pt-6 pb-4 bg-white overflow-hidden" aria-label="Photo gallery">
+      <div class="marquee-wrap relative w-full overflow-hidden">
+        <!-- Soft side edge fades -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+        <div id="marqueeTrack" class="marquee-track gap-3.5 px-2">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         2. SIMPLE BIO INTRO
+         =============================================================== -->
+    <section class="max-w-5xl mx-auto px-5 pt-8 pb-12 sm:pt-10 sm:pb-16 border-b border-neutral-200">
+      <div class="max-w-2xl space-y-4">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
+          Ryan Engstler
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-700 leading-relaxed">
+          Hi, I'm Ryan, a senior at Iowa State. I am studying urban planning and enjoy working with others on teams, running, and playing intermural sports. Below is my work.
+          <span class="font-semibold text-accent-grad">Let's plan together!</span>
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a href="#work" class="px-5 py-2.5 rounded-full bg-accent-grad text-white text-sm font-semibold hover:opacity-90 transition">
+            View Work
+          </a>
+          <a href="#contact" class="px-5 py-2.5 rounded-full border border-neutral-300 hover:border-neutral-900 text-neutral-900 text-sm font-medium transition">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         3. SELECTED WORKS (CLEAN SIMPLE GRID, REAL PDF COVERS)
+         =============================================================== -->
+    <section id="work" class="max-w-5xl mx-auto px-5 py-14 sm:py-16 border-b border-neutral-200">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-neutral-900">Selected Work</h2>
+          <p class="text-sm text-neutral-500 mt-1">Click any item to view or download the original PDF.</p>
+        </div>
+
+        <!-- Simple Category Pills -->
+        <div id="filterBar" class="flex flex-wrap gap-2">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Clean 3-Column Work Grid -->
+      <div id="worksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         4. ABOUT & EXPERIENCE (FROM RESUME)
+         =============================================================== -->
+    <section id="about" class="max-w-5xl mx-auto px-5 py-14 sm:py-16 border-b border-neutral-200">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+        <!-- Left Column: Education & Details -->
+        <div class="md:col-span-4 space-y-6">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-neutral-900">About</h2>
+            <p class="text-sm text-neutral-500 mt-1">Education and Experience</p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-accent-grad">Education</div>
+            <div class="font-semibold text-neutral-900">Iowa State University</div>
+            <div class="text-sm text-neutral-700">B.S. in Urban and Regional Planning</div>
+            <div class="text-xs text-neutral-500">Ames, IA | Expected May 2027 | Major GPA: 3.7</div>
+          </div>
+
+          <div class="space-y-2 text-sm text-neutral-600">
+            <div class="font-semibold text-neutral-900">Certifications</div>
+            <p>Foundations of GIS, CITI RCR Basic Course, CITI Social/Behavioral Research</p>
+          </div>
+
+          <div class="space-y-2 text-sm text-neutral-600">
+            <div class="font-semibold text-neutral-900">Awards</div>
+            <p>George Washington Carver, Marvin Springer, Design Future Leaders, Richard Rodine Study Abroad (Sweden)</p>
+          </div>
+        </div>
+
+        <!-- Right Column: Experience Timeline -->
+        <div class="md:col-span-8 space-y-8">
+
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="font-semibold text-base text-neutral-900">Engineering Intern, City of Rochester, MN</h3>
+              <span class="text-xs text-neutral-500 font-medium">May 2026 - August 2026</span>
+            </div>
+            <ul class="list-disc pl-5 text-sm text-neutral-600 space-y-1.5 leading-relaxed">
+              <li>Facilitated cross-functional coordination for the $196.7M Link BRT project and Mayo Clinic's $5B expansion across city staff, Elcore, Knutson, and Gilbane.</li>
+              <li>Built and maintained GIS wayfinding maps and ArcGIS FieldMaps data for temporary pedestrian signage and TPAR measurements.</li>
+              <li>Managed active transportation logistics in the 16-block Destination Medical Center Subdistrict, including Lime scooter permitting, bike corrals, and GIS fieldwork.</li>
+              <li>Monitored construction progress with Kimley-Horn inspectors to deliver timeline updates to city officials.</li>
+            </ul>
+          </div>
+
+          <div class="border-t border-neutral-200 pt-6 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="font-semibold text-base text-neutral-900">Student Consultant, CyBiz Student Consulting Lab</h3>
+              <span class="text-xs text-neutral-500 font-medium">Spring 2026</span>
+            </div>
+            <ul class="list-disc pl-5 text-sm text-neutral-600 space-y-1.5 leading-relaxed">
+              <li>Coordinated Iowa Highway 20 corridor economic development virtually while studying abroad in Stockholm, Sweden (+7 hours from Central Time).</li>
+              <li>Created and presented project deliverables to Iowa business partners.</li>
+            </ul>
+          </div>
+
+          <div class="border-t border-neutral-200 pt-6 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="font-semibold text-base text-neutral-900">Systems Analyst and Policy Intern, SRF Consulting Group</h3>
+              <span class="text-xs text-neutral-500 font-medium">May 2025 - December 2025</span>
+            </div>
+            <ul class="list-disc pl-5 text-sm text-neutral-600 space-y-1.5 leading-relaxed">
+              <li>Produced GIS maps, technical reports, and presentations for municipal, county, and state Vision Zero and Toward Zero Deaths safety projects.</li>
+              <li>Analyzed intersection geometry and roadway conditions in ArcGIS Pro for Safety Action Plans and County Road Safety Plans.</li>
+              <li>Supported public engagement across multiple cities and conducted UI/UX testing for MnDOT's Freight Network Optimization Tool.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         5. URP CLUB LEADERSHIP + INSTAGRAM
+         =============================================================== -->
+    <section id="urp-club" class="max-w-5xl mx-auto px-5 py-14 sm:py-16 border-b border-neutral-200">
+      <div class="border-accent-top rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-grad">
+            Campus Leadership | August 2023 - Present
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-neutral-900">
+            Urban and Regional Planning Club
+          </h2>
+          <p class="text-sm font-medium text-neutral-500">
+            President (previously Member) | Iowa State University College of Design
+          </p>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            I direct weekly club operations and work closely with our executive board, ISU faculty, and planning firms to bring external guest speakers to campus. I also manage conference travel logistics and secure student funding so members can attend regional and national planning conferences.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a href="https://www.instagram.com/isuurpclub/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-grad text-white text-sm font-semibold hover:opacity-90 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-3.583-.069 4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>@isuurpclub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         6. SIMPLE CONTACT SECTION
+         =============================================================== -->
+    <section id="contact" class="max-w-5xl mx-auto px-5 py-14 sm:py-16">
+      <div class="space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-neutral-900">Contact</h2>
+          <p class="text-sm text-neutral-500 mt-1">Open to urban planning internships, studio collaborations, and full-time roles.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:ryanengstler03@gmail.com" class="px-4 py-2 rounded-lg border border-neutral-200 hover:border-neutral-900 text-sm font-medium text-neutral-900 transition">
+            ryanengstler03@gmail.com
+          </a>
+          <button onclick="copyEmail()" class="px-3.5 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800 transition">
+            Copy Email
+          </button>
+          <a href="https://www.linkedin.com/in/ryan-engstler/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg border border-neutral-200 hover:border-neutral-900 text-sm font-medium text-neutral-900 transition">
+            LinkedIn
+          </a>
+          <a href="https://www.instagram.com/isuurpclub/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg border border-neutral-200 hover:border-neutral-900 text-sm font-medium text-neutral-900 transition">
+            URP Club Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-neutral-200 bg-neutral-50">
+    <div class="max-w-5xl mx-auto px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+      <div>Ryan Engstler | Ames, Iowa</div>
+      <div class="flex items-center gap-4">
+        <button onclick="document.getElementById('localFileInput').click()" class="underline hover:text-neutral-900 transition">
+          Preview local JPGs / PDFs
+        </button>
+        <a href="#top" class="hover:text-neutral-900 transition">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===============================================================
+       SIMPLE PDF & SLIDE VIEWER MODAL
+       =============================================================== -->
+  <div id="pdfModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-neutral-200">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="modalTitle" class="font-semibold text-sm sm:text-base text-neutral-900 truncate">Document</div>
+          <div id="modalMeta" class="text-xs text-neutral-500 truncate">Filename</div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Page Controls -->
+          <div class="flex items-center gap-1 bg-neutral-100 rounded-lg p-1 text-xs font-medium">
+            <button onclick="changeModalPage(-1)" class="px-2.5 py-1 rounded hover:bg-white transition" aria-label="Previous page">Prev</button>
+            <span id="modalPageText" class="px-2 text-neutral-700">1 / 1</span>
+            <button onclick="changeModalPage(1)" class="px-2.5 py-1 rounded hover:bg-white transition" aria-label="Next page">Next</button>
+          </div>
+
+          <a id="modalDownloadBtn" href="#" download class="px-3.5 py-1.5 rounded-lg bg-accent-grad text-white text-xs font-semibold hover:opacity-90 transition">
+            Download PDF
+          </a>
+
+          <button onclick="closePdfModal()" class="w-8 h-8 rounded-lg hover:bg-neutral-100 text-neutral-600 font-semibold flex items-center justify-center transition" aria-label="Close">
+            X
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Canvas Stage -->
+      <div id="modalStage" class="flex-1 overflow-auto bg-neutral-100 p-4 sm:p-6 flex items-center justify-center min-h-[320px]">
+        <canvas id="modalCanvas" class="hidden max-w-full bg-white pdf-shadow rounded-sm"></canvas>
+
+        <!-- Clean Fallback when PDF is not hosted in this preview yet -->
+        <div id="modalFallback" class="hidden max-w-md text-center space-y-4 py-10">
+          <div class="w-10 h-1 bg-accent-grad rounded-full mx-auto"></div>
+          <h3 class="font-semibold text-neutral-900">PDF File Not Found in Preview</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Upload <span id="modalFallbackFile" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-neutral-200"></span> into your GitHub repository's <span class="font-mono text-xs">/files/</span> folder, or select the PDF locally to preview it here.
+          </p>
+          <div class="flex items-center justify-center gap-2.5 pt-1">
+            <button onclick="document.getElementById('localFileInput').click()" class="px-4 py-2 rounded-full bg-accent-grad text-white text-xs font-semibold hover:opacity-90 transition">
+              Select PDF from Computer
+            </button>
+            <a id="modalOpenDirectBtn" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-medium text-neutral-800 hover:border-neutral-900 transition">
+              Open Direct Link
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       SIMPLE PHOTO LIGHTBOX MODAL
+       =============================================================== -->
+  <div id="photoModal" onclick="closePhotoModal()" class="hidden fixed inset-0 z-50 bg-black/85 items-center justify-center p-4 cursor-pointer">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full flex flex-col items-center">
+      <button onclick="closePhotoModal()" class="self-end mb-2 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+        Close
+      </button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[82vh] max-w-full rounded-lg object-contain shadow-2xl" />
+    </div>
+  </div>
+
+  <!-- Subtle Copy / Load Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-neutral-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // Configure PDF.js worker
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // -----------------------------------------------------------------
+    // DATA: PHOTOS & WORKS (Put photos in /photos/ and PDFs in /files/)
+    // -----------------------------------------------------------------
+    const PHOTOS = [
+      { filename: 'IMG_4659.jpg', alt: 'Ryan presenting 4th Street Bridge poster' },
+      { filename: 'IMG_9926.jpg', alt: 'Ryan with ISU planning peers' },
+      { filename: 'IMG_9506.jpg', alt: 'Walking Main Street at conference' },
+      { filename: 'IMG_3718.jpg', alt: 'Snowy mountain hike' },
+      { filename: 'IMG_3443.jpg', alt: 'Envision Maxwell Urban Planning Studio team' },
+      { filename: 'IMG_3071.jpg', alt: 'Summer group outing' },
+      { filename: 'IMG_3931.jpg', alt: 'Urban planning cohort in studio' },
+      { filename: 'IMG_7450.jpg', alt: 'Ryan in the transit bus driver seat' }
+    ];
+
+    const WORKS = [
+      {
+        id: 'envision-maxwell',
+        title: 'Envision Maxwell Comprehensive Plan (2027-2037)',
+        filename: 'DRAFT-7.pdf',
+        category: 'Plans',
+        context: 'Iowa State University Studio',
+        pages: '97 Pages'
+      },
+      {
+        id: 'new-ulm-sap',
+        title: 'City of New Ulm Safety Action Plan',
+        filename: 'New Ulm SAP.pdf',
+        category: 'Plans',
+        context: 'City of New Ulm, MN',
+        pages: '221 Pages'
+      },
+      {
+        id: 'chippewa-sap',
+        title: 'Chippewa County Safety Action Plan',
+        filename: 'Chippewa County SAP.pdf',
+        category: 'Plans',
+        context: 'Chippewa County, WI',
+        pages: '183 Pages'
+      },
+      {
+        id: 'khlong-toei',
+        title: 'Khlong Toei: Climate Change & Social Infrastructure',
+        filename: 'Khlong Toei Presentation.pdf',
+        category: 'Slides',
+        context: 'Bangkok Urban Analysis',
+        pages: '20 Slides'
+      },
+      {
+        id: 'lalp-home',
+        title: 'LALP Home: Mass Timber Prefab Housing',
+        filename: 'Main Submission_Busy Beavers.pdf',
+        category: 'Posters',
+        context: 'Housing & Lean Construction',
+        pages: '5 Pages'
+      },
+      {
+        id: 'birmingham-poster',
+        title: 'Urban Revitalization in Birmingham, Alabama',
+        filename: 'Ted Final.pdf',
+        category: 'Posters',
+        context: 'URP 4170/5170 Final Poster',
+        pages: '1 Page'
+      },
+      {
+        id: 'iowa-trails',
+        title: '4th Street Bridge Pedestrian Redesign',
+        filename: 'Iowa Trails Poster.pdf',
+        category: 'Posters',
+        context: 'Iowa Trails Conference',
+        pages: '1 Page'
+      },
+      {
+        id: 'baxter-tab',
+        title: 'Baxter Transportation Assets & Barriers',
+        filename: '03_Baxter TAB Boards.pdf',
+        category: 'Posters',
+        context: 'Community Visioning Boards',
+        pages: '3 Boards'
+      }
+    ];
+
+    const RESUME = {
+      id: 'resume',
+      title: 'Ryan Engstler Resume',
+      filename: 'ryan_engstler_resume-2.pdf',
+      category: 'Resume',
+      context: 'Iowa State University',
+      pages: '1 Page'
+    };
+
+    const CATEGORIES = ['All', 'Plans', 'Slides', 'Posters'];
+
+    // Runtime state
+    let currentFilter = 'All';
+    const photoOverrides = new Map();
+    const pdfCache = new Map(); // id -> { pdfDoc, blobUrl, coverCanvas }
+    let activeWork = null;
+    let activePage = 1;
+
+    function normalizeKey(name) {
+      return decodeURIComponent(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyEmail() {
+      const ta = document.createElement('textarea');
+      ta.value = 'ryanengstler03@gmail.com';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied ryanengstler03@gmail.com');
+    }
+
+    // -----------------------------------------------------------------
+    // PHOTO MARQUEE (LEFT TO RIGHT)
+    // -----------------------------------------------------------------
+    function getPhotoPaths(filename) {
+      const i = filename.lastIndexOf('.');
+      const base = i > -1 ? filename.slice(0, i) : filename;
+      const ext = i > -1 ? filename.slice(i) : '.jpg';
+      return [
+        `./photos/${base}${ext.toLowerCase()}`,
+        `./photos/${base}${ext.toUpperCase()}`,
+        `./${base}${ext.toLowerCase()}`,
+        `./${base}${ext.toUpperCase()}`
+      ];
+    }
+
+    function onPhotoErr(img, idx) {
+      const paths = getPhotoPaths(PHOTOS[idx].filename);
+      const next = parseInt(img.dataset.step || '0', 10) + 1;
+      if (next < paths.length) {
+        img.dataset.step = String(next);
+        img.src = paths[next];
+        return;
+      }
+      img.classList.add('hidden');
+      if (img.nextElementSibling) {
+        img.nextElementSibling.classList.remove('hidden');
+        img.nextElementSibling.classList.add('flex');
+      }
+    }
+
+    function renderMarquee() {
+      const track = document.getElementById('marqueeTrack');
+      const cards = PHOTOS.map((p, idx) => {
+        const override = photoOverrides.get(normalizeKey(p.filename));
+        const src = override || getPhotoPaths(p.filename)[0];
+        return `
+          <div onclick="openPhotoLightbox(${idx})" class="relative shrink-0 w-60 sm:w-72 h-48 sm:h-56 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200 cursor-pointer group">
+            <img
+              src="${src}"
+              alt="${p.alt}"
+              data-step="${override ? 99 : 0}"
+              onerror="onPhotoErr(this, ${idx})"
+              class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
+              style="object-position: center 20%;"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-neutral-50">
+              <div class="w-6 h-0.5 bg-accent-grad rounded-full mb-2"></div>
+              <div class="text-xs font-medium text-neutral-700">${p.filename}</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">${p.alt}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Duplicate for seamless left-to-right loop
+      track.innerHTML = cards + cards;
+    }
+
+    function openPhotoLightbox(idx) {
+      const photo = PHOTOS[idx];
+      if (!photo) return;
+      const override = photoOverrides.get(normalizeKey(photo.filename));
+      const src = override || getPhotoPaths(photo.filename)[0];
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = photo.alt;
+      const modal = document.getElementById('photoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------
+    // PDF.JS REAL COVER & PAGE RENDERING
+    // -----------------------------------------------------------------
+    async function loadPdfSafe(source) {
+      if (typeof pdfjsLib === 'undefined') return null;
+      const opts = source instanceof Uint8Array ? { data: source.slice() } : { url: source };
+      try {
+        return await pdfjsLib.getDocument(opts).promise;
+      } catch (e) {
+        try {
+          const fallback = source instanceof Uint8Array
+            ? { data: source.slice(), disableWorker: true }
+            : { url: source, disableWorker: true };
+          return await pdfjsLib.getDocument(fallback).promise;
+        } catch (e2) {
+          return null;
+        }
+      }
+    }
+
+    async function renderCoverCanvas(pdfDoc) {
+      const page = await pdfDoc.getPage(1);
+      const base = page.getViewport({ scale: 1 });
+      const scale = Math.min(1.6, 620 / Math.max(base.width, base.height));
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      return canvas;
+    }
+
+    function mountCover(workId, sourceCanvas) {
+      const slot = document.getElementById(`cover-${workId}`);
+      if (!slot || !sourceCanvas) return;
+      slot.innerHTML = '';
+      const clone = document.createElement('canvas');
+      clone.width = sourceCanvas.width;
+      clone.height = sourceCanvas.height;
+      clone.className = 'max-w-full max-h-full object-contain bg-white pdf-shadow rounded-[2px]';
+      clone.getContext('2d').drawImage(sourceCanvas, 0, 0);
+      slot.appendChild(clone);
+    }
+
+    async function tryFetchWorkPdf(work) {
+      const paths = [
+        encodeURI(`./files/${work.filename}`),
+        encodeURI(`./${work.filename}`)
+      ];
+      for (const url of paths) {
+        const pdfDoc = await loadPdfSafe(url);
+        if (pdfDoc) {
+          const coverCanvas = await renderCoverCanvas(pdfDoc);
+          pdfCache.set(work.id, { pdfDoc, blobUrl: url, coverCanvas });
+          mountCover(work.id, coverCanvas);
+          return pdfDoc;
+        }
+      }
+      return null;
+    }
+
+    // -----------------------------------------------------------------
+    // SELECTED WORKS GRID & SIMPLE FILTERING
+    // -----------------------------------------------------------------
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === currentFilter;
+        return `
+          <button
+            onclick="setFilter('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${active
+                ? 'bg-accent-grad text-white'
+                : 'bg-neutral-100 text-neutral-600 hover:text-neutral-900'
+            }"
+          >${cat}</button>
+        `;
+      }).join('');
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderFilters();
+      renderWorks();
+    }
+
+    function renderWorks() {
+      const grid = document.getElementById('worksGrid');
+      const items = currentFilter === 'All'
+        ? WORKS
+        : WORKS.filter((w) => w.category === currentFilter);
+
+      grid.innerHTML = items.map((w) => {
+        const cached = pdfCache.get(w.id);
+        const fileUrl = cached ? cached.blobUrl : encodeURI(`./files/${w.filename}`);
+        return `
+          <article onclick="openPdfModal('${w.id}')" class="group cursor-pointer rounded-xl border border-neutral-200 hover:border-purple-400 bg-white overflow-hidden transition flex flex-col">
+            <!-- Real PDF Page 1 Frame -->
+            <div class="aspect-[4/3.4] bg-neutral-100 p-5 flex items-center justify-center overflow-hidden">
+              <div id="cover-${w.id}" class="w-full h-full flex items-center justify-center">
+                <div class="w-36 h-44 bg-white border border-neutral-200 rounded pdf-shadow p-4 flex flex-col items-center justify-center text-center">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-accent-grad mb-1.5">PDF</span>
+                  <span class="text-xs font-medium text-neutral-800 break-words leading-snug">${w.filename}</span>
+                  <span class="text-[11px] text-neutral-400 mt-2">${w.pages}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Minimal Factual Card Info (No Summaries) -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-medium text-neutral-500">${w.category} | ${w.pages}</div>
+                <h3 class="text-sm font-semibold text-neutral-900 mt-1 leading-snug group-hover:text-purple-700 transition">
+                  ${w.title}
+                </h3>
+                <div class="text-xs text-neutral-500 mt-1">${w.context}</div>
+              </div>
+
+              <div class="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold">
+                <span class="text-accent-grad">View PDF</span>
+                <a href="${fileUrl}" download="${w.filename}" onclick="event.stopPropagation()" class="text-neutral-500 hover:text-neutral-900 transition">
+                  Download
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Re-mount any cached PDF Page 1 covers immediately
+      items.forEach((w) => {
+        const cached = pdfCache.get(w.id);
+        if (cached && cached.coverCanvas) {
+          mountCover(w.id, cached.coverCanvas);
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------
+    // SIMPLE PDF & SLIDE VIEWER MODAL
+    // -----------------------------------------------------------------
+    function openResumeModal() {
+      openPdfModal(RESUME.id, RESUME);
+    }
+
+    async function openPdfModal(id, explicitObj) {
+      const work = explicitObj || WORKS.find((w) => w.id === id);
+      if (!work) return;
+      activeWork = work;
+      activePage = 1;
+
+      const cached = pdfCache.get(work.id);
+      const url = cached ? cached.blobUrl : encodeURI(`./files/${work.filename}`);
+
+      document.getElementById('modalTitle').textContent = work.title;
+      document.getElementById('modalMeta').textContent = `${work.context} | ${work.filename}`;
+      document.getElementById('modalDownloadBtn').href = url;
+      document.getElementById('modalDownloadBtn').download = work.filename;
+      document.getElementById('modalOpenDirectBtn').href = url;
+      document.getElementById('modalFallbackFile').textContent = work.filename;
+
+      const modal = document.getElementById('pdfModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      await renderModalPage();
+    }
+
+    async function renderModalPage() {
+      if (!activeWork) return;
+      const canvas = document.getElementById('modalCanvas');
+      const fallback = document.getElementById('modalFallback');
+      const pageText = document.getElementById('modalPageText');
+
+      let cached = pdfCache.get(activeWork.id);
+      if (!cached || !cached.pdfDoc) {
+        await tryFetchWorkPdf(activeWork);
+        cached = pdfCache.get(activeWork.id);
+      }
+
+      if (!cached || !cached.pdfDoc) {
+        canvas.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        pageText.textContent = '1 / 1';
+        return;
+      }
+
+      fallback.classList.add('hidden');
+      const total = cached.pdfDoc.numPages;
+      activePage = Math.max(1, Math.min(total, activePage));
+      pageText.textContent = `${activePage} / ${total}`;
+
+      const page = await cached.pdfDoc.getPage(activePage);
+      const stage = document.getElementById('modalStage');
+      const base = page.getViewport({ scale: 1 });
+      const fitScale = Math.min(1.8, Math.max(0.7, (stage.clientWidth - 48) / base.width));
+      const viewport = page.getViewport({ scale: fitScale });
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      canvas.classList.remove('hidden');
+    }
+
+    function changeModalPage(delta) {
+      if (!activeWork) return;
+      const cached = pdfCache.get(activeWork.id);
+      if (!cached || !cached.pdfDoc) return;
+      const next = activePage + delta;
+      if (next >= 1 && next <= cached.pdfDoc.numPages) {
+        activePage = next;
+        renderModalPage();
+      }
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById('pdfModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeWork = null;
+    }
+
+    // -----------------------------------------------------------------
+    // OPTIONAL LOCAL FILE PICKER (TEST PHOTOS & PDFs BEFORE GITHUB PUSH)
+    // -----------------------------------------------------------------
+    document.getElementById('localFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      let count = 0;
+
+      for (const file of files) {
+        const lower = file.name.toLowerCase();
+        const key = normalizeKey(file.name);
+
+        if (/\.(jpg|jpeg|png|webp)$/i.test(lower)) {
+          const url = URL.createObjectURL(file);
+          const match = PHOTOS.find((p) => normalizeKey(p.filename) === key);
+          if (match) {
+            photoOverrides.set(normalizeKey(match.filename), url);
+          } else {
+            PHOTOS.push({ filename: file.name, alt: file.name });
+            photoOverrides.set(key, url);
+          }
+          count++;
+        } else if (lower.endsWith('.pdf')) {
+          const url = URL.createObjectURL(file);
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          const pdfDoc = await loadPdfSafe(bytes);
+          if (pdfDoc) {
+            const coverCanvas = await renderCoverCanvas(pdfDoc);
+            let target = normalizeKey(RESUME.filename) === key
+              ? RESUME
+              : WORKS.find((w) => normalizeKey(w.filename) === key);
+
+            if (!target) {
+              target = {
+                id: 'local-' + Date.now() + '-' + count,
+                title: file.name.replace(/\.pdf$/i, ''),
+                filename: file.name,
+                category: 'Posters',
+                context: 'Local Preview',
+                pages: `${pdfDoc.numPages} ${pdfDoc.numPages === 1 ? 'Page' : 'Pages'}`
+              };
+              WORKS.unshift(target);
+            }
+
+            pdfCache.set(target.id, { pdfDoc, blobUrl: url, coverCanvas });
+            count++;
+
+            if (activeWork && activeWork.id === target.id) {
+              document.getElementById('modalDownloadBtn').href = url;
+              document.getElementById('modalOpenDirectBtn').href = url;
+              await renderModalPage();
+            }
+          }
+        }
+      }
+
+      renderMarquee();
+      renderWorks();
+      if (count > 0) showToast(`Loaded ${count} local file${count > 1 ? 's' : ''}`);
+      e.target.value = '';
+    });
+
+    // Keyboard navigation for modals
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePdfModal();
+        closePhotoModal();
+      } else if (activeWork && e.key === 'ArrowRight') {
+        changeModalPage(1);
+      } else if (activeWork && e.key === 'ArrowLeft') {
+        changeModalPage(-1);
+      }
+    });
+
+    // Initial boot
+    window.onload = async function () {
+      renderMarquee();
+      renderFilters();
+      renderWorks();
+
+      // Auto-load real PDF Page 1 covers when hosted on GitHub Pages
+      await Promise.all([
+        ...WORKS.map((w) => tryFetchWorkPdf(w)),
+        tryFetchWorkPdf(RESUME)
+      ]);
+    };
+  </script>
+</body>
+</html>
