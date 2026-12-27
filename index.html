@@ -141,18 +141,10 @@
       scrollbar-width: none;
     }
 
-    .work-preview-frame {
-      aspect-ratio: 16 / 10;
-      background: #f5f5f5;
-      overflow: hidden;
-    }
-
     .work-preview {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center top;
+      height: auto;
       background: #f5f5f5;
     }
   </style>
@@ -234,9 +226,9 @@
         <p class="text-sm text-neutral-500 mt-1">Interactive planning tools, plus plans, slides, and posters.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-        <article class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col hover:border-purple-400 transition">
-          <a href="https://ryanengstler.github.io/cyride-hr-dashboard/" target="_blank" rel="noopener noreferrer" class="work-preview-frame block bg-neutral-100 border-b border-neutral-200" aria-label="Open the CyRide Operations and HR Labor Planner dashboard">
+      <div class="space-y-6 mb-10">
+        <article class="rounded-xl border border-neutral-200 bg-white overflow-hidden hover:border-purple-400 transition flex flex-col md:flex-row">
+          <a href="https://ryanengstler.github.io/cyride-hr-dashboard/" target="_blank" rel="noopener noreferrer" class="block md:w-[52%] shrink-0 bg-neutral-100 border-b md:border-b-0 md:border-r border-neutral-200 md:flex md:items-center" aria-label="Open the CyRide Operations and HR Labor Planner dashboard">
             <img
               src="./images/cyride-preview.png"
               alt="CyRide Operations and HR Labor Planner dashboard with Iowa State University header and KPI cards"
@@ -245,13 +237,13 @@
               class="work-preview"
             />
           </a>
-          <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-center gap-4">
             <div class="space-y-2">
               <div class="text-xs font-semibold uppercase tracking-wider text-accent-grad">Interactive Dashboard</div>
               <h3 class="text-lg font-semibold tracking-tight text-neutral-900">CyRide Operations & HR Labor Planner</h3>
               <p class="text-sm text-neutral-600 leading-relaxed">Ames, Iowa transit headway simulator, operator payroll model, and fleet electrification cost-benefit analysis.</p>
             </div>
-            <div class="mt-auto">
+            <div>
               <a href="https://ryanengstler.github.io/cyride-hr-dashboard/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-grad text-white text-sm font-semibold hover:opacity-90 transition">
                 Open Dashboard
               </a>
@@ -259,8 +251,8 @@
           </div>
         </article>
 
-        <article class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col hover:border-purple-400 transition">
-          <a href="./fundiowa/" class="work-preview-frame block bg-neutral-100 border-b border-neutral-200" aria-label="Open the FundIowa Iowa Municipal Grant Finder">
+        <article class="rounded-xl border border-neutral-200 bg-white overflow-hidden hover:border-purple-400 transition flex flex-col md:flex-row">
+          <a href="./fundiowa/" class="block md:w-[52%] shrink-0 bg-neutral-100 border-b md:border-b-0 md:border-r border-neutral-200 md:flex md:items-center" aria-label="Open the FundIowa Iowa Municipal Grant Finder">
             <img
               src="./images/fundiowa-preview.png"
               alt="FundIowa Iowa Municipal Grant Finder homepage with Grants for every Iowa city headline over an Iowa outline"
@@ -269,13 +261,13 @@
               class="work-preview"
             />
           </a>
-          <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-center gap-4">
             <div class="space-y-2">
               <div class="text-xs font-semibold uppercase tracking-wider text-accent-grad">Interactive Tool</div>
               <h3 class="text-lg font-semibold tracking-tight text-neutral-900">FundIowa: Iowa Municipal Grant Finder</h3>
               <p class="text-sm text-neutral-600 leading-relaxed">Interactive lookup and map for all 939 Iowa cities, 99 counties, and 4 congressional districts. Matches municipalities to Iowa DOT, IEDA, and Iowa DNR grants and verified state contacts.</p>
             </div>
-            <div class="mt-auto flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <a href="./fundiowa/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-grad text-white text-sm font-semibold hover:opacity-90 transition">
                 Open Tool
               </a>
