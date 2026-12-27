@@ -141,10 +141,18 @@
       scrollbar-width: none;
     }
 
+    .work-preview-frame {
+      aspect-ratio: 16 / 10;
+      background: #f5f5f5;
+      overflow: hidden;
+    }
+
     .work-preview {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
       background: #f5f5f5;
     }
   </style>
@@ -228,7 +236,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         <article class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col hover:border-purple-400 transition">
-          <a href="https://ryanengstler.github.io/cyride-hr-dashboard/" target="_blank" rel="noopener noreferrer" class="block bg-neutral-100 border-b border-neutral-200 overflow-hidden" aria-label="Open the CyRide Operations and HR Labor Planner dashboard">
+          <a href="https://ryanengstler.github.io/cyride-hr-dashboard/" target="_blank" rel="noopener noreferrer" class="work-preview-frame block bg-neutral-100 border-b border-neutral-200" aria-label="Open the CyRide Operations and HR Labor Planner dashboard">
             <img
               src="./images/cyride-preview.png"
               alt="CyRide Operations and HR Labor Planner dashboard with Iowa State University header and KPI cards"
@@ -252,7 +260,7 @@
         </article>
 
         <article class="rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col hover:border-purple-400 transition">
-          <a href="./fundiowa/" class="block bg-neutral-100 border-b border-neutral-200 overflow-hidden" aria-label="Open the FundIowa Iowa Municipal Grant Finder">
+          <a href="./fundiowa/" class="work-preview-frame block bg-neutral-100 border-b border-neutral-200" aria-label="Open the FundIowa Iowa Municipal Grant Finder">
             <img
               src="./images/fundiowa-preview.png"
               alt="FundIowa Iowa Municipal Grant Finder homepage with Grants for every Iowa city headline over an Iowa outline"
